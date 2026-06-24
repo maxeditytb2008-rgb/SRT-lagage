@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SRT Élagage – Services</title>
+    <style>
+        /* Même base que index pour cohérence visuelle */
+        :root {
+            --bg-main: #050608;
+            --bg-dark: #101218;
+            --bg-card: #181b22;
+            --accent: #2ecc71;
+            --accent-soft: #27ae60;
+            --accent-gold: #f1c40f;
+            --text-main: #f5f5f5;
+            --text-muted: #c0c3cc;
+            --border-subtle: #2a2e3a;
+            --shadow-strong: 0 12px 30px rgba(0, 0, 0, 0.7);
+            --radius-lg: 14px;
+            --radius-md: 10px;
+            --transition-fast: 0.25s ease;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: radial-gradient(circle at top, #1b2838 0, #050608 55%);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        a { color: inherit; text-decoration: none; }
+
+        header {
+            padding: 24px 20px 10px;
+            background: linear-gradient(135deg, #0b1016, #050608);
+            border-bottom: 1px solid var(--border-subtle);
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            backdrop-filter: blur(10px);
+        }
+
+        .header-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .brand-logo {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 20%, #2ecc71, #0b1016 70%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-strong);
+            font-weight: 800;
+            font-size: 1.3rem;
+            letter-spacing: 1px;
+        }
+
+        .brand-text h1 {
+            margin: 0;
+            font-size: 1.4rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .brand-text span {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        nav {
+            display: flex;
+            gap: 18px;
+            font-size: 0.98rem;
+        }
+
+        nav a {
+            position: relative;
+            padding-bottom: 4px;
+            color: var(--text-muted);
+            transition: color var(--transition-fast);
+        }
+
+        nav a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-gold));
+            transition: width var(--transition-fast);
+        }
+
+        nav a:hover {
+            color: var(--text-main);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 30px 20px 60px;
+        }
+
+        section h2 {
+            font-size: 2rem;
+            margin: 0 0 10px;
+        }
+
+        section > p {
+            max-width: 800px;
+            margin: 0 0 24px;
+            color: var(--text-muted);
+        }
+
+        .services-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 20px;
+        }
+
+        .service-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-md);
+            padding: 18px 16px;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at top left, rgba(46, 204, 113, 0.12), transparent 55%);
+            opacity: 0;
+            transition: opacity var(--transition-fast);
+        }
+
+        .service-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.85);
+            border-color: rgba(46, 204, 113, 0.4);
+        }
+
+        .service-card:hover::before {
+            opacity: 1;
+        }
+
+        .service-card h3 {
+            margin: 0 0 8px;
+            font-size: 1.2rem;
+            color: var(--accent-gold);
+        }
+
+        .service-card p {
+            margin: 0 0 14px;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        .service-card a {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-soft));
+            color: #050608;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            box-shadow: var(--shadow-strong);
+            transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+        }
+
+        .service-card a:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.85);
+        }
+
+        footer {
+            border-top: 1px solid var(--border-subtle);
+            background: #050608;
+            padding: 18px 20px 26px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .footer-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 800px) {
+            .header-inner {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            nav {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="header-inner">
+        <div class="brand">
+            <div class="brand-logo">S</div>
+            <div class="brand-text">
+                <h1>SRT Élagage</h1>
+                <span>Élagage • Abattage • Espaces verts</span>
+            </div>
+        </div>
+        <nav>
+            <a href="index.html">Accueil</a>
+            <a href="services.html">Services</a>
+            <a href="presentation.html">À propos</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <section>
+        <h2>Nos services</h2>
+        <p>
+            SRT Élagage vous accompagne pour tous vos travaux d’arbres et d’espaces verts :
+            de la taille douce à l’abattage complexe, en passant par l’entretien régulier de vos terrains.
+        </p>
+
+        <div class="services-list">
+            <article class="service-card">
+                <h3>Élagage & taille</h3>
+                <p>
+                    Taille raisonnée, mise en sécurité, dégagement des façades et toitures, entretien de la forme de l’arbre.
+                </p>
+                <a href="explication-elagage.html">En savoir plus</a>
+            </article>
+
+            <article class="service-card">
+                <h3>Abattage d’arbres</h3>
+                <p>
+                    Abattage au sol ou par démontage, même en milieu contraint (proximité de bâtiments, routes, clôtures…).
+                </p>
+                <a href="explication-abattage.html">En savoir plus</a>
+            </article>
+
+            <article class="service-card">
+                <h3>Entretien d’espaces verts</h3>
+                <p>
+                    Tonte, débroussaillage, taille de haies, nettoyage de parcelles, préparation de terrain.
+                </p>
+                <a href="explication-espaces-verts.html">En savoir plus</a>
+            </article>
+
+            <article class="service-card">
+                <h3>Broyage & évacuation</h3>
+                <p>
+                    Broyage des branches, évacuation des déchets verts ou valorisation en paillage sur place.
+                </p>
+                <a href="explication-broyage.html">En savoir plus</a>
+            </article>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="footer-inner">
+        <p>&copy; 2024 SRT Élagage – Tous droits réservés. SIRET : 10262096000017 – 87130 Neuvic‑Entier.</p>
+    </div>
+</footer>
+</body>
+</html>

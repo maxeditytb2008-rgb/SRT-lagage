@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SRT Élagage – À propos</title>
+    <style>
+        :root {
+            --bg-main: #050608;
+            --bg-dark: #101218;
+            --bg-card: #181b22;
+            --accent: #2ecc71;
+            --accent-gold: #f1c40f;
+            --text-main: #f5f5f5;
+            --text-muted: #c0c3cc;
+            --border-subtle: #2a2e3a;
+            --shadow-strong: 0 12px 30px rgba(0, 0, 0, 0.7);
+            --radius-lg: 14px;
+            --radius-md: 10px;
+            --transition-fast: 0.25s ease;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: radial-gradient(circle at top, #1b2838 0, #050608 55%);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        a { color: inherit; text-decoration: none; }
+
+        header {
+            padding: 24px 20px 10px;
+            background: linear-gradient(135deg, #0b1016, #050608);
+            border-bottom: 1px solid var(--border-subtle);
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            backdrop-filter: blur(10px);
+        }
+
+        .header-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .brand-logo {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 20%, #2ecc71, #0b1016 70%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-strong);
+            font-weight: 800;
+            font-size: 1.3rem;
+            letter-spacing: 1px;
+        }
+
+        .brand-text h1 {
+            margin: 0;
+            font-size: 1.4rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .brand-text span {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        nav {
+            display: flex;
+            gap: 18px;
+            font-size: 0.98rem;
+        }
+
+        nav a {
+            position: relative;
+            padding-bottom: 4px;
+            color: var(--text-muted);
+            transition: color var(--transition-fast);
+        }
+
+        nav a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-gold));
+            transition: width var(--transition-fast);
+        }
+
+        nav a:hover {
+            color: var(--text-main);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 30px 20px 60px;
+        }
+
+        section h2 {
+            font-size: 2rem;
+            margin: 0 0 12px;
+            color: var(--accent-gold);
+        }
+
+        section > p {
+            max-width: 800px;
+            margin: 0 0 18px;
+            color: var(--text-muted);
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 20px 0 30px;
+        }
+
+        ul li {
+            background: var(--bg-card);
+            margin: 10px 0;
+            padding: 10px 14px;
+            border-radius: var(--radius-md);
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            position: relative;
+            padding-left: 34px;
+            color: var(--text-muted);
+        }
+
+        ul li::before {
+            content: "✔";
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--accent);
+            font-size: 0.9rem;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 3fr) minmax(0, 2.5fr);
+            gap: 26px;
+            margin-top: 10px;
+        }
+
+        .about-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 18px 16px;
+            box-shadow: var(--shadow-strong);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .about-card h3 {
+            margin: 0 0 8px;
+            font-size: 1.1rem;
+            color: var(--accent-gold);
+        }
+
+        .about-card p {
+            margin: 0 0 6px;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        footer {
+            border-top: 1px solid var(--border-subtle);
+            background: #050608;
+            padding: 18px 20px 26px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .footer-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 800px) {
+            .header-inner {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            nav {
+                flex-wrap: wrap;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="header-inner">
+        <div class="brand">
+            <div class="brand-logo">S</div>
+            <div class="brand-text">
+                <h1>SRT Élagage</h1>
+                <span>Élagage • Abattage • Espaces verts</span>
+            </div>
+        </div>
+        <nav>
+            <a href="index.html">Accueil</a>
+            <a href="services.html">Services</a>
+            <a href="presentation.html">À propos</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <section>
+        <h2>Qui sommes‑nous ?</h2>
+        <p>
+            SRT Élagage est une entreprise spécialisée dans l’élagage, l’abattage et l’entretien d’espaces verts,
+            basée à Neuvic‑Entier (87130). Nous intervenons pour les particuliers, professionnels et collectivités.
+        </p>
+        <p>
+            Notre priorité : la sécurité, la qualité du travail et le respect de vos arbres comme de votre terrain.
+        </p>
+
+        <ul>
+            <li>Élagage et taille adaptés à chaque essence et à chaque situation.</li>
+            <li>Abattage sécurisé, y compris en zones difficiles d’accès ou proches d’habitations.</li>
+            <li>Entretien complet de vos espaces verts : tonte, haies, débroussaillage, nettoyage.</li>
+            <li>Broyage et évacuation des déchets verts pour un chantier laissé propre.</li>
+        </ul>
+
+        <div class="about-grid">
+            <div class="about-card">
+                <h3>Un interlocuteur unique</h3>
+                <p><strong>Steven Trayaud</strong> suit votre projet du devis à la fin des travaux.</p>
+                <p>Vous bénéficiez de conseils personnalisés et d’une écoute attentive de vos besoins.</p>
+            </div>
+            <div class="about-card">
+                <h3>Implantation & coordonnées</h3>
+                <p>Lieu‑dit La Pierre de Neuvic</p>
+                <p>37 route de Bujaleuf</p>
+                <p>87130 Neuvic‑Entier</p>
+                <p>Tél. : 06 18 47 65 52</p>
+                <p>Email : srtelagagetrayaud@gmail.com</p>
+                <p>SIRET : 10262096000017</p>
+                <p>Conjointe collaboratrice : Denis Réjane</p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="footer-inner">
+        <p>&copy; 2024 SRT Élagage – Tous droits réservés.</p>
+    </div>
+</footer>
+</body>
+</html>

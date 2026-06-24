@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SRT Élagage – Accueil</title>
+    <style>
+        :root {
+            --bg-main: #050608;
+            --bg-dark: #101218;
+            --bg-card: #181b22;
+            --accent: #2ecc71;
+            --accent-soft: #27ae60;
+            --accent-gold: #f1c40f;
+            --text-main: #f5f5f5;
+            --text-muted: #c0c3cc;
+            --border-subtle: #2a2e3a;
+            --shadow-strong: 0 12px 30px rgba(0, 0, 0, 0.7);
+            --radius-lg: 14px;
+            --radius-md: 10px;
+            --transition-fast: 0.25s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: radial-gradient(circle at top, #1b2838 0, #050608 55%);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        header {
+            padding: 24px 20px 10px;
+            background: linear-gradient(135deg, #0b1016, #050608);
+            border-bottom: 1px solid var(--border-subtle);
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            backdrop-filter: blur(10px);
+        }
+
+        .header-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .brand-logo {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 20%, #2ecc71, #0b1016 70%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-strong);
+            font-weight: 800;
+            font-size: 1.3rem;
+            letter-spacing: 1px;
+        }
+
+        .brand-text h1 {
+            margin: 0;
+            font-size: 1.4rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .brand-text span {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        nav {
+            display: flex;
+            gap: 18px;
+            font-size: 0.98rem;
+        }
+
+        nav a {
+            position: relative;
+            padding-bottom: 4px;
+            color: var(--text-muted);
+            transition: color var(--transition-fast);
+        }
+
+        nav a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-gold));
+            transition: width var(--transition-fast);
+        }
+
+        nav a:hover {
+            color: var(--text-main);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 30px 20px 60px;
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: minmax(0, 3fr) minmax(0, 2.5fr);
+            gap: 30px;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .hero-text h2 {
+            font-size: 2.4rem;
+            margin: 0 0 12px;
+        }
+
+        .hero-text h2 span {
+            background: linear-gradient(120deg, var(--accent), var(--accent-gold));
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .hero-text p {
+            margin: 0 0 18px;
+            font-size: 1.05rem;
+            color: var(--text-muted);
+        }
+
+        .hero-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .badge {
+            padding: 6px 12px;
+            border-radius: 999px;
+            border: 1px solid rgba(46, 204, 113, 0.4);
+            background: rgba(11, 16, 22, 0.9);
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .btn-primary,
+        .btn-secondary {
+            border-radius: 999px;
+            padding: 10px 20px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast), color var(--transition-fast);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), var(--accent-soft));
+            color: #050608;
+            box-shadow: var(--shadow-strong);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.8);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(24, 27, 34, 0.9);
+            transform: translateY(-1px);
+        }
+
+        .hero-card {
+            background: radial-gradient(circle at top, #1f2a33 0, #101218 55%);
+            border-radius: var(--radius-lg);
+            padding: 20px 18px;
+            box-shadow: var(--shadow-strong);
+            border: 1px solid rgba(241, 196, 15, 0.25);
+        }
+
+        .hero-card h3 {
+            margin: 0 0 10px;
+            font-size: 1.1rem;
+            color: var(--accent-gold);
+        }
+
+        .hero-card p {
+            margin: 0 0 14px;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        .hero-contact {
+            font-size: 0.95rem;
+        }
+
+        .hero-contact strong {
+            color: var(--accent);
+        }
+
+        .hero-contact div {
+            margin-top: 4px;
+        }
+
+        .hero-contact span {
+            display: block;
+        }
+
+        .hero-contact a {
+            color: var(--accent-gold);
+        }
+
+        .services-section {
+            margin-top: 30px;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .section-title h2 {
+            margin: 0;
+            font-size: 1.6rem;
+        }
+
+        .section-title span {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 18px;
+        }
+
+        .service-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-md);
+            padding: 18px 16px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.6);
+            position: relative;
+            overflow: hidden;
+            transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+        }
+
+        .service-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at top left, rgba(46, 204, 113, 0.12), transparent 55%);
+            opacity: 0;
+            transition: opacity var(--transition-fast);
+        }
+
+        .service-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.85);
+            border-color: rgba(46, 204, 113, 0.4);
+        }
+
+        .service-card:hover::before {
+            opacity: 1;
+        }
+
+        .service-card h3 {
+            margin: 0 0 8px;
+            font-size: 1.1rem;
+            color: var(--accent-gold);
+        }
+
+        .service-card p {
+            margin: 0 0 12px;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        .service-meta {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .service-link {
+            font-size: 0.85rem;
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        footer {
+            border-top: 1px solid var(--border-subtle);
+            background: #050608;
+            padding: 18px 20px 26px;
+            font-size: 0.85rem;
+        }
+
+        .footer-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: minmax(0, 2fr) minmax(0, 2fr);
+            gap: 14px;
+        }
+
+        .footer-inner div span {
+            display: block;
+            color: var(--text-muted);
+        }
+
+        .footer-legal {
+            margin-top: 6px;
+            color: var(--text-muted);
+        }
+
+        .footer-social a {
+            color: var(--accent-gold);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 800px) {
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            header {
+                padding-bottom: 14px;
+            }
+
+            .header-inner {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            nav {
+                width: 100%;
+                justify-content: flex-start;
+                flex-wrap: wrap;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .hero-text h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="header-inner">
+        <div class="brand">
+            <div class="brand-logo">S</div>
+            <div class="brand-text">
+                <h1>SRT Élagage</h1>
+                <span>Élagage • Abattage • Espaces verts</span>
+            </div>
+        </div>
+        <nav>
+            <a href="index.html">Accueil</a>
+            <a href="services.html">Services</a>
+            <a href="presentation.html">À propos</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <section class="hero">
+        <div class="hero-text">
+            <h2>Votre spécialiste <span>élagage & abattage</span> en Haute‑Vienne</h2>
+            <p>
+                SRT Élagage intervient pour l’élagage, l’abattage et l’entretien de vos espaces verts,
+                en toute sécurité et dans le respect de votre environnement.
+            </p>
+            <div class="hero-badges">
+                <div class="badge">Intervention locale – 87130 Neuvic‑Entier</div>
+                <div class="badge">Conseils personnalisés</div>
+                <div class="badge">Devis gratuit</div>
+            </div>
+            <div class="hero-actions">
+                <a class="btn-primary" href="tel:0618476552">
+                    Appeler maintenant
+                    <span>• 06 18 47 65 52</span>
+                </a>
+                <a class="btn-secondary" href="contact.html">
+                    Demander un devis
+                </a>
+            </div>
+        </div>
+
+        <aside class="hero-card">
+            <h3>Contact direct</h3>
+            <p>Un seul interlocuteur pour suivre votre projet du premier appel à la fin du chantier.</p>
+            <div class="hero-contact">
+                <strong>Steven Trayaud</strong>
+                <div>
+                    <span>Tél. : <a href="tel:0618476552">06 18 47 65 52</a></span>
+                    <span>Email : <a href="mailto:srtelagagetrayaud@gmail.com">srtelagagetrayaud@gmail.com</a></span>
+                </div>
+                <div style="margin-top:8px;">
+                    <span>Adresse :</span>
+                    <span>Lieu‑dit La Pierre de Neuvic</span>
+                    <span>37 route de Bujaleuf – 87130 Neuvic‑Entier</span>
+                </div>
+            </div>
+        </aside>
+    </section>
+
+    <section class="services-section">
+        <div class="section-title">
+            <h2>Nos principaux services</h2>
+            <span>Des interventions adaptées à chaque arbre et à chaque terrain.</span>
+        </div>
+        <div class="services-grid">
+            <article class="service-card">
+                <h3>Élagage & taille</h3>
+                <p>
+                    Taille douce, éclaircie, mise en sécurité des branches proches des toitures, lignes ou voies de passage.
+                </p>
+                <div class="service-meta">
+                    <span>Interventions soignées</span>
+                    <a class="service-link" href="explication-elagage.html">En savoir plus</a>
+                </div>
+            </article>
+
+            <article class="service-card">
+                <h3>Abattage d’arbres</h3>
+                <p>
+                    Abattage simple ou délicat, y compris en milieu contraint, avec démontage si nécessaire.
+                </p>
+                <div class="service-meta">
+                    <span>Sécurité maximale</span>
+                    <a class="service-link" href="explication-abattage.html">En savoir plus</a>
+                </div>
+            </article>
+
+            <article class="service-card">
+                <h3>Entretien d’espaces verts</h3>
+                <p>
+                    Tonte, débroussaillage, taille de haies, nettoyage de terrain pour un extérieur propre toute l’année.
+                </p>
+                <div class="service-meta">
+                    <span>Contrats ponctuels ou réguliers</span>
+                    <a class="service-link" href="explication-espaces-verts.html">En savoir plus</a>
+                </div>
+            </article>
+
+            <article class="service-card">
+                <h3>Broyage & évacuation</h3>
+                <p>
+                    Broyage des branches, évacuation des déchets verts ou valorisation en paillage selon vos besoins.
+                </p>
+                <div class="service-meta">
+                    <span>Site laissé propre</span>
+                    <a class="service-link" href="explication-broyage.html">En savoir plus</a>
+                </div>
+            </article>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="footer-inner">
+        <div>
+            <strong>SRT Élagage – Abattage & espaces verts</strong>
+            <span>Lieu‑dit La Pierre de Neuvic</span>
+            <span>37 route de Bujaleuf – 87130 Neuvic‑Entier</span>
+            <span>SIRET : 10262096000017</span>
+            <span class="footer-legal">Conjointe collaboratrice : Denis Réjane</span>
+        </div>
+        <div>
+            <div class="footer-social">
+                <span>Retrouvez‑nous sur Facebook :</span>
+                <a href="https://facebook.com" target="_blank" rel="noopener">
+                    srt élagage abattage espace vert trayaud steven
+                </a>
+            </div>
+            <div style="margin-top:8px;">
+                <span>&copy; 2024 SRT Élagage – Tous droits réservés.</span>
+            </div>
+        </div>
+    </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SRT Élagage – Contact</title>
+    <style>
+        :root {
+            --bg-main: #050608;
+            --bg-dark: #101218;
+            --bg-card: #181b22;
+            --accent: #2ecc71;
+            --accent-gold: #f1c40f;
+            --text-main: #f5f5f5;
+            --text-muted: #c0c3cc;
+            --border-subtle: #2a2e3a;
+            --shadow-strong: 0 12px 30px rgba(0, 0, 0, 0.7);
+            --radius-lg: 14px;
+            --radius-md: 10px;
+            --transition-fast: 0.25s ease;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: radial-gradient(circle at top, #1b2838 0, #050608 55%);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        a { color: inherit; text-decoration: none; }
+
+        header {
+            padding: 24px 20px 10px;
+            background: linear-gradient(135deg, #0b1016, #050608);
+            border-bottom: 1px solid var(--border-subtle);
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            backdrop-filter: blur(10px);
+        }
+
+        .header-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .brand-logo {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 20%, #2ecc71, #0b1016 70%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-strong);
+            font-weight: 800;
+            font-size: 1.3rem;
+            letter-spacing: 1px;
+        }
+
+        .brand-text h1 {
+            margin: 0;
+            font-size: 1.4rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .brand-text span {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        nav {
+            display: flex;
+            gap: 18px;
+            font-size: 0.98rem;
+        }
+
+        nav a {
+            position: relative;
+            padding-bottom: 4px;
+            color: var(--text-muted);
+            transition: color var(--transition-fast);
+        }
+
+        nav a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-gold));
+            transition: width var(--transition-fast);
+        }
+
+        nav a:hover {
+            color: var(--text-main);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 30px 20px 60px;
+        }
+
+        section h2 {
+            font-size: 2rem;
+            margin: 0 0 10px;
+            color: var(--accent-gold);
+        }
+
+        section > p {
+            max-width: 800px;
+            margin: 0 0 24px;
+            color: var(--text-muted);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 3fr) minmax(0, 2.5fr);
+            gap: 26px;
+        }
+
+        .form-container {
+            background: var(--bg-card);
+            padding: 20px 18px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-strong);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        label {
+            display: block;
+            font-size: 0.95rem;
+            margin-bottom: 6px;
+            color: var(--text-main);
+        }
+
+        input, textarea, button {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 16px;
+            border-radius: 8px;
+            border: 1px solid var(--border-subtle);
+            font-size: 0.95rem;
+            font-family: inherit;
+        }
+
+        input, textarea {
+            background: #11141b;
+            color: var(--text-main);
+        }
+
+        input::placeholder, textarea::placeholder {
+            color: #7b8190;
+        }
+
+        button {
+            background: linear-gradient(135deg, var(--accent), var(--accent-gold));
+            color: #050608;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            box-shadow: var(--shadow-strong);
+            transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+        }
+
+        button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.85);
+        }
+
+        .contact-info {
+            background: var(--bg-card);
+            padding: 18px 16px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-strong);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        .contact-info strong {
+            color: var(--accent-gold);
+        }
+
+        .contact-info a {
+            color: var(--accent-gold);
+        }
+
+        footer {
+            border-top: 1px solid var(--border-subtle);
+            background: #050608;
+            padding: 18px 20px 26px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .footer-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 800px) {
+            .header-inner {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            nav {
+                flex-wrap: wrap;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="header-inner">
+        <div class="brand">
+            <div class="brand-logo">S</div>
+            <div class="brand-text">
+                <h1>SRT Élagage</h1>
+                <span>Élagage • Abattage • Espaces verts</span>
+            </div>
+        </div>
+        <nav>
+            <a href="index.html">Accueil</a>
+            <a href="services.html">Services</a>
+            <a href="presentation.html">À propos</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <section>
+        <h2>Contact & devis</h2>
+        <p>
+            Décrivez votre besoin (type d’arbres, hauteur approximative, accès au terrain, urgence éventuelle…).
+            Nous vous recontactons rapidement pour affiner le devis.
+        </p>
+
+        <div class="contact-grid">
+            <div class="form-container">
+                <form action="mailto:srtelagagetrayaud@gmail.com" method="post" enctype="text/plain">
+                    <label for="name">Votre nom :</label>
+                    <input type="text" id="name" name="Nom" placeholder="Entrez votre nom" required>
+
+                    <label for="email">Votre email :</label>
+                    <input type="email" id="email" name="Email" placeholder="Entrez votre email" required>
+
+                    <label for="phone">Votre téléphone :</label>
+                    <input type="tel" id="phone" name="Téléphone" placeholder="Entrez votre numéro de téléphone">
+
+                    <label for="comment">Votre message :</label>
+                    <textarea id="comment" name="Message" rows="5" placeholder="Expliquez votre projet ou votre besoin..." required></textarea>
+
+                    <button type="submit">Envoyer ma demande</button>
+                </form>
+            </div>
+
+            <aside class="contact-info">
+                <p><strong>Coordonnées directes</strong></p>
+                <p>Steven Trayaud</p>
+                <p>Tél. : <a href="tel:0618476552">06 18 47 65 52</a></p>
+                <p>Email : <a href="mailto:srtelagagetrayaud@gmail.com">srtelagagetrayaud@gmail.com</a></p>
+                <p>Facebook : srt élagage abattage espace vert trayaud steven</p>
+                <hr style="border:none;border-top:1px solid var(--border-subtle);margin:12px 0;">
+                <p><strong>Adresse</strong></p>
+                <p>Lieu‑dit La Pierre de Neuvic</p>
+                <p>37 route de Bujaleuf</p>
+                <p>87130 Neuvic‑Entier</p>
+                <p>SIRET : 10262096000017</p>
+                <p>Conjointe collaboratrice : Denis Réjane</p>
+            </aside>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="footer-inner">
+        <p>&copy; 2024 SRT Élagage – Tous droits réservés.</p>
+    </div>
+</footer>
+</body>
+</html>
